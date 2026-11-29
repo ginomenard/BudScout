@@ -19,6 +19,15 @@
   const inPeriod = period => reviews.filter(review => review.days < periods[period]);
   const params = new URLSearchParams(location.search);
   if (community) {
+    const liked = new Set();
+    const replies = {
+      r1: 'Thanks, Maya. Showing package size directly on the listing would make that easier to find.',
+      r2: 'Thanks, Jordan. We’ll use this example to show why clear package photos matter.',
+      r3: 'Thanks, Devon. Package size and batch details are helpful topics to follow up on.',
+      r4: 'Glad the label photo helped, Avery.',
+      r5: 'Thanks, Priya. A back-label photo would be a useful addition.',
+      r6: 'Thanks, Sam. A visible update date would make the listing clearer.'
+    };
     const filter = document.getElementById('sample-product-filter');
     const period = document.getElementById('sample-review-period');
     for (const product of products) {
@@ -34,16 +43,51 @@
       community.replaceChildren();
       for (const review of matches) {
         const card = make('article', '');
-        card.className = 'bud-community-card';
+        card.className = 'bud-community-card sample-post';
         card.id = review.id;
         const badge = make('span', review.member.split(' ').map(part => part[0]).join(''));
         badge.className = 'sample-avatar';
         badge.setAttribute('aria-hidden', 'true');
         const header = make('div', '');
-        header.append(badge, make('strong', review.member), make('span', ' · Fictional member · ' + review.days + 'd ago'));
-        const details = make('details', '');
-        details.append(make('summary', 'Read review'), make('p', review.text), make('p', 'Feedback topic: ' + review.theme));
-        card.append(header, make('h3', review.product + ' · ' + review.rating + '/5'), details);
+        header.className = 'sample-post-header';
+        const identity = make('div', '');
+        identity.append(make('strong', review.member), make('small', 'Fictional member · ' + review.days + 'd ago'));
+        header.append(badge, identity);
+        const actions = make('div', '');
+        actions.className = 'sample-post-actions';
+        const like = make('button', '');
+        like.type = 'button';
+        like.className = 'off';
+        like.setAttribute('aria-label', 'Like review by ' + review.member);
+        const syncLike = () => {
+          const active = liked.has(review.id);
+          like.setAttribute('aria-pressed', String(active));
+          like.textContent = '♡ Like · ' + (Math.max(1, 13 - review.days) + Number(active));
+        };
+        like.addEventListener('click', () => {
+          if (liked.has(review.id)) liked.delete(review.id);
+          else liked.add(review.id);
+          syncLike();
+        });
+        syncLike();
+        const reply = make('button', '1 reply');
+        reply.type = 'button';
+        reply.className = 'off';
+        const thread = make('div', '');
+        thread.id = 'sample-thread-' + review.id;
+        thread.className = 'sample-thread';
+        thread.hidden = true;
+        thread.append(make('strong', 'Lakefront Demo Dispensary · Fictional reply'), make('p', replies[review.id]));
+        reply.setAttribute('aria-controls', thread.id);
+        reply.setAttribute('aria-expanded', 'false');
+        reply.addEventListener('click', () => {
+          thread.hidden = !thread.hidden;
+          reply.setAttribute('aria-expanded', String(!thread.hidden));
+        });
+        actions.append(like, reply);
+        const topic = make('p', 'Feedback topic · ' + review.theme);
+        topic.className = 'small';
+        card.append(header, make('h4', review.product + ' · ' + review.rating + '/5'), make('p', review.text), topic, actions, thread);
         community.append(card);
       }
     };
