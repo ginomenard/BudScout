@@ -164,6 +164,16 @@ h1{letter-spacing:-.7px}h2{letter-spacing:-.6px}
 #sample-community-feed article h3{margin:10px 0}
 #retailer-community-demo summary{cursor:pointer;color:#a6ed75}
 #retailer-community-demo label{display:block}
+#retailer-community-demo{background:#13251a;padding:clamp(12px,3vw,24px)}
+.sample-post-header{display:flex;align-items:center;gap:10px}
+.sample-post-header .sample-avatar{flex:none;margin:0}
+.sample-post-header small{display:block;color:#c6d8c8}
+.sample-post h4{margin:12px 0 4px}
+.sample-post-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid #39513e;padding-top:10px;margin-top:12px}
+.sample-post-actions button{margin:0;padding:8px 12px}
+.sample-post-actions button[aria-pressed=true]{background:#a6ed75;color:#102017}
+.sample-thread{margin-top:10px;padding:8px 12px;border-left:2px solid #749c79;overflow-wrap:anywhere}
+.sample-feed-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 /* Community MVP: browser-local prototype, not a shared social network. */
 .bud-community-intro{background:#1b2d21;border:1px solid #39513e;border-radius:15px;padding:16px;margin:12px 0}
 .bud-community-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
@@ -315,6 +325,7 @@ main{padding-bottom:calc(115px + env(safe-area-inset-bottom, 0px))}
  <label for="sample-review-period">Sample reporting period</label>
  <select id="sample-review-period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="ytd">Year to date</option></select>
  <p id="sample-feed-count" class="small" role="status"></p>
+ <div class="sample-feed-title"><strong>Product reviews</strong><span class="small">Newest first · Demo interactions reset on reload</span></div>
  <div id="sample-community-feed"></div>
  <p><a href="./partner-demo.html#community">See retailer product insights</a></p>
  <details>
