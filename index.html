@@ -302,6 +302,25 @@ main{padding-bottom:calc(115px + env(safe-area-inset-bottom, 0px))}
  <p>Discover local conversations, join communities, and start one for your city.</p>
  <p class="small bud-local-warning"><strong>Preview only:</strong> communities and posts created here are saved only in this browser. Other people cannot see them. Public accounts, shared posts and moderation are not connected yet.</p>
 </div>
+<section class="bud-community-card" id="retailer-community-demo" aria-labelledby="retailerCommunityTitle">
+ <p class="small"><strong>Fictional retailer demo</strong> · Sample posts and replies</p>
+ <h3 id="retailerCommunityTitle">See how a dispensary could use Community</h3>
+ <details>
+  <summary>Share a store update</summary>
+  <article>
+   <p><strong>Lakefront Demo Dispensary · Sample business post</strong></p>
+   <p>Our entrance has moved to the east side of the building during construction. The step-free entrance and accessible parking are next to the east doors.</p>
+  </article>
+ </details>
+ <details>
+  <summary>Answer a visitor question</summary>
+  <article>
+   <p><strong>Sample visitor</strong> · Is there somewhere to sit while waiting?</p>
+   <p><strong>Lakefront Demo Dispensary · Sample business reply</strong> · Yes. There are seats in the lobby by the check-in desk.</p>
+  </article>
+ </details>
+ <p class="small">This preview shows how business posts and replies could appear. Business posting and verification aren’t connected.</p>
+</section>
 <div class="bud-community-tabs" role="group" aria-label="Community feed filters">
  <button type="button" data-community-feed="for-you" aria-pressed="true">For You</button>
  <button type="button" data-community-feed="following" class="off" aria-pressed="false">Following</button>
@@ -777,7 +796,9 @@ try{
  const savedPage=sessionStorage.getItem("budscout-active-page");
  if(Object.hasOwn(budPages,savedPage))initialPage=savedPage;
 }catch(error){/* Default to Home with storage disabled. */}
-showBudPage(initialPage);
+const retailerDemoRequested=window.location.hash==="#retailer-community-demo";
+showBudPage(retailerDemoRequested?"community":initialPage);
+if(retailerDemoRequested)requestAnimationFrame(()=>document.getElementById("retailer-community-demo").scrollIntoView());
 loadVerifiedDispensaries();
 
 </script>
