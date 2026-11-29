@@ -160,6 +160,10 @@ h1{letter-spacing:-.7px}h2{letter-spacing:-.6px}
 .bud-map-cluster{background:#a6ed75;border:3px solid #102017;border-radius:50%;box-shadow:0 1px 8px #0008;color:#102017;font:bold 14px Arial,sans-serif;text-align:center;line-height:32px}
 .bud-map-cluster span{display:block}
 
+.sample-avatar{display:inline-grid;place-items:center;background:#a6ed75;color:#102017;border-radius:50%;width:34px;height:34px;margin-right:8px;font-weight:bold}
+#sample-community-feed article h3{margin:10px 0}
+#retailer-community-demo summary{cursor:pointer;color:#a6ed75}
+#retailer-community-demo label{display:block}
 /* Community MVP: browser-local prototype, not a shared social network. */
 .bud-community-intro{background:#1b2d21;border:1px solid #39513e;border-radius:15px;padding:16px;margin:12px 0}
 .bud-community-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
@@ -304,7 +308,15 @@ main{padding-bottom:calc(115px + env(safe-area-inset-bottom, 0px))}
 </div>
 <section class="bud-community-card" id="retailer-community-demo" aria-labelledby="retailerCommunityTitle">
  <p class="small"><strong>Fictional retailer demo</strong> · Sample posts and replies</p>
- <h3 id="retailerCommunityTitle">See how a dispensary could use Community</h3>
+ <h3 id="retailerCommunityTitle">Lakefront Community</h3>
+ <p>Explore a fictional local feed and see how product reviews roll up into retailer insights.</p>
+ <label for="sample-product-filter">Review product</label>
+ <select id="sample-product-filter"><option value="">All sample products</option></select>
+ <label for="sample-review-period">Sample reporting period</label>
+ <select id="sample-review-period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="ytd">Year to date</option></select>
+ <p id="sample-feed-count" class="small" role="status"></p>
+ <div id="sample-community-feed"></div>
+ <p><a href="./partner-demo.html#community">See retailer product insights</a></p>
  <details>
   <summary>Share a store update</summary>
   <article>
@@ -817,6 +829,7 @@ guest.addEventListener('click',()=>{try{localStorage.setItem(key,'guest');}catch
 // Sign-in links do not mark a visitor as onboarded until authentication succeeds.
 })();
 </script>
+<script src="./community-demo.js"></script>
 </body>
 
 </html>
