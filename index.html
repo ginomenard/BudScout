@@ -318,7 +318,36 @@ main{padding-bottom:calc(115px + env(safe-area-inset-bottom, 0px))}
  <p>Discover local conversations, join communities, and start one for your city.</p>
  <p class="small bud-local-warning"><strong>Preview only:</strong> communities and posts created here are saved only in this browser. Other people cannot see them. Public accounts, shared posts and moderation are not connected yet.</p>
 </div>
-<section class="bud-community-card" id="retailer-community-demo" aria-labelledby="retailerCommunityTitle">
+<div class="bud-community-tabs" role="group" aria-label="Community feed filters">
+ <button type="button" data-community-feed="for-you" aria-pressed="true">For You</button>
+ <button type="button" data-community-feed="following" class="off" aria-pressed="false">Following</button>
+ <button type="button" data-community-feed="discover" class="off" aria-pressed="false">Discover</button>
+</div>
+<div class="panel"><label for="communityPicker">Choose a community</label><select id="communityPicker"><option value="">All communities</option></select><button type="button" id="communityStart">Start a conversation</button><button type="button" id="communityCreateToggle">+ Create a community</button></div>
+<div class="panel" id="communityDiscovery">
+ <label for="communitySearch">Find communities by city or name</label>
+ <input id="communitySearch" type="search" maxlength="100" placeholder="Search city or community">
+</div>
+<form id="communityCreateForm" class="panel hidden" aria-label="Create a local community">
+ <h3>Create a community</h3>
+ <p class="small">Choose a general city or region, never a precise home address.</p>
+ <label for="communityName">Community name</label><input id="communityName" maxlength="60" required placeholder="e.g., Cleveland Scouts">
+ <label for="communityCity">City or region</label><input id="communityCity" maxlength="80" required placeholder="e.g., Cleveland, Ohio">
+ <label for="communityDescription">Description</label><textarea id="communityDescription" maxlength="300" required placeholder="What's this community about?"></textarea>
+ <label for="communityRules">Community rules</label><textarea id="communityRules" maxlength="500" required>Be respectful. No buying or selling cannabis. No medical claims or spam. Protect personal information.</textarea>
+ <label for="communityVisibility">Visibility</label><select id="communityVisibility"><option value="public">Public preview (saved locally only)</option></select>
+ <p class="small">Rules are required. In a future public launch, communities will also need reporting and moderation.</p>
+ <button type="submit">Create local community</button><button type="button" class="off" id="communityCreateCancel">Cancel</button>
+ <p id="communityCreateStatus" role="status" class="small"></p>
+</form>
+<div id="communityList" aria-live="polite"></div>
+<form id="communityPostForm" class="panel hidden" aria-label="Create a local community post">
+ <h3>Post to your community</h3><p class="small">Be respectful. No harassment, threats, doxxing, impersonation, misleading or medical claims, buying or selling. Distinguish opinion from fact and cite sources for consequential claims. Public moderation is not connected.</p>
+ <label for="communityPostTarget">Community</label><select id="communityPostTarget" required></select>
+ <label for="communityPostText">Your post</label><textarea id="communityPostText" maxlength="500" required placeholder="Ask a question or share a local tip"></textarea>
+ <button type="submit">Save post on this device</button><p id="communityPostStatus" role="status" class="small"></p>
+</form>
+<div id="communityTimeline"><h3>Community feed</h3><div id="communityFeed" aria-live="polite"></div></div><details id="communityReviews"><summary>Product Reviews · fictional retailer demo</summary><section class="bud-community-card" id="retailer-community-demo" aria-labelledby="retailerCommunityTitle">
  <p class="small"><strong>Fictional retailer demo</strong> · Sample posts and replies</p>
  <h3 id="retailerCommunityTitle">Lakefront Community</h3>
  <p>Explore a fictional local feed and see how product reviews roll up into retailer insights.</p>
@@ -346,36 +375,7 @@ main{padding-bottom:calc(115px + env(safe-area-inset-bottom, 0px))}
  </details>
  <p class="small">This preview shows how business posts and replies could appear. Business posting and verification aren’t connected.</p>
 </section>
-<div class="bud-community-tabs" role="group" aria-label="Community feed filters">
- <button type="button" data-community-feed="for-you" aria-pressed="true">For You</button>
- <button type="button" data-community-feed="following" class="off" aria-pressed="false">Following</button>
- <button type="button" data-community-feed="mine" class="off" aria-pressed="false">My Communities</button>
-</div>
-<div class="panel">
- <label for="communitySearch">Find communities by city or name</label>
- <input id="communitySearch" type="search" maxlength="100" placeholder="Search city or community">
- <button type="button" id="communityCreateToggle">+ Create a community</button>
-</div>
-<form id="communityCreateForm" class="panel hidden" aria-label="Create a local community">
- <h3>Create a community</h3>
- <p class="small">Choose a general city or region, never a precise home address.</p>
- <label for="communityName">Community name</label><input id="communityName" maxlength="60" required placeholder="e.g., Cleveland Scouts">
- <label for="communityCity">City or region</label><input id="communityCity" maxlength="80" required placeholder="e.g., Cleveland, Ohio">
- <label for="communityDescription">Description</label><textarea id="communityDescription" maxlength="300" required placeholder="What's this community about?"></textarea>
- <label for="communityRules">Community rules</label><textarea id="communityRules" maxlength="500" required>Be respectful. No buying or selling cannabis. No medical claims or spam. Protect personal information.</textarea>
- <label for="communityVisibility">Visibility</label><select id="communityVisibility"><option value="public">Public preview (saved locally only)</option></select>
- <p class="small">Rules are required. In a future public launch, communities will also need reporting and moderation.</p>
- <button type="submit">Create local community</button><button type="button" class="off" id="communityCreateCancel">Cancel</button>
- <p id="communityCreateStatus" role="status" class="small"></p>
-</form>
-<div id="communityList" aria-live="polite"></div>
-<form id="communityPostForm" class="panel hidden" aria-label="Create a local community post">
- <h3>Post to your community</h3>
- <label for="communityPostTarget">Community</label><select id="communityPostTarget" required></select>
- <label for="communityPostText">Your post</label><textarea id="communityPostText" maxlength="500" required placeholder="Ask a question or share a local tip"></textarea>
- <button type="submit">Save post on this device</button><p id="communityPostStatus" role="status" class="small"></p>
-</form>
-<h3>Community feed</h3><div id="communityFeed" aria-live="polite"></div>
+</details>
 </section><section id="budDeals" class="bud-page" hidden><h2>Deals</h2><div class="panel"><strong>Verified deals coming soon</strong><p>Live pricing feeds are not connected yet. We will show timestamps when deals are verified.</p></div></section><div id="comparePanel" class="panel hidden" aria-live="polite"><div class="meta"><strong>Compare selected listings <span id="compareCount"></span></strong><button id="resetCompare" type="button" class="off">Clear selection</button></div><p class="small" id="compareDisclosure">DEMO ONLY — compared stores and prices are fictional examples, not verified offers, live inventory, or purchasing options.</p><div id="compareResults"></div></div>
 
 <p class="small">Product listings and prices are fictional examples. Only separately reviewed, operational dispensaries may appear as map pins; inventory is not verified. Map tiles © OpenStreetMap contributors. No ordering.</p>
@@ -719,6 +719,10 @@ window.addEventListener("orientationchange",()=>setTimeout(refreshMapSize,200));
 
 const communityStorageKey="budscout-community-preview-v1";
 let communityFeedMode="for-you";
+let communityFilter="", composerOpen=false;
+const demoGroups=[{id:"demo-lakefront",name:"Lakefront Neighbors",city:"Cleveland, Ohio",description:"Local accessibility and community questions",rules:"Respect privacy and keep discussion civil.",demo:true},{id:"demo-toledo",name:"Toledo Scouts",city:"Toledo, Ohio",description:"Local tips and conversations",rules:"Respect privacy and keep discussion civil.",demo:true}];
+const demoPosts=[{communityId:"demo-lakefront",author:"Maya R.",text:"What makes a neighborhood meetup welcoming?",reply:"Jordan T.: Clear accessibility information helps."},{communityId:"demo-lakefront",author:"Jordan T.",text:"Local tip: check public transit schedules before heading downtown.",reply:"Maya R.: Thanks for the reminder."},{communityId:"demo-toledo",author:"Avery L.",text:"What local community topics would you like to discuss?",reply:"Devon K.: Accessible public spaces."}];
+const demoReactions=new Set();
 function loadCommunityState(){
  try{
   const parsed=JSON.parse(localStorage.getItem(communityStorageKey)||"{}");
@@ -726,6 +730,7 @@ function loadCommunityState(){
  }catch{return {communities:[],posts:[]};}
 }
 let communityState=loadCommunityState();
+for(const group of demoGroups){if(!communityState.communities.some(c=>c.id===group.id))communityState.communities.push({...group,joined:false});}
 function saveCommunityState(){
  try{localStorage.setItem(communityStorageKey,JSON.stringify(communityState));return true;}
  catch{return false;}
@@ -737,44 +742,53 @@ function communityNode(tag,textValue,className){
  return node;
 }
 function renderCommunity(){
- const list=document.getElementById("communityList");
- const feed=document.getElementById("communityFeed");
- const query=document.getElementById("communitySearch").value.trim().toLowerCase();
+ const list=document.getElementById("communityList"),feed=document.getElementById("communityFeed"),picker=document.getElementById("communityPicker");
+ const discover=communityFeedMode==="discover", query=document.getElementById("communitySearch").value.trim().toLowerCase();
+ const joined=communityState.communities.filter(c=>c.joined);
+ if(communityFilter&&!joined.some(c=>c.id===communityFilter))communityFilter="";
+ picker.replaceChildren(new Option("All communities",""));
+ joined.forEach(c=>picker.add(new Option(c.name,c.id)));picker.value=communityFilter;
+ document.getElementById("communityDiscovery").hidden=!discover;
+ list.hidden=!discover;document.getElementById("communityTimeline").hidden=discover;
  list.replaceChildren();feed.replaceChildren();
- const visible=communityState.communities.filter(c=>
-  (communityFeedMode!=="mine"&&communityFeedMode!=="following"||c.joined)&&
-  (!query||(c.name+" "+c.city).toLowerCase().includes(query)));
- if(!visible.length)list.appendChild(communityNode("p",communityFeedMode==="following"?"Follow communities by joining them to see their posts.":"No matching communities yet. Create one for your area.","small"));
+ const reset=()=>{communityFilter="";document.getElementById("communitySearch").value="";renderCommunity();};
+ const empty=(node,message)=>{node.append(communityNode("p",message,"small"));const button=communityNode("button","Clear filters","off");button.type="button";button.onclick=reset;node.append(button);};
+ const visible=communityState.communities.filter(c=>!query||(c.name+" "+c.city).toLowerCase().includes(query));
+ if(!visible.length)empty(list,"No matching communities. Try another name or city.");
  visible.forEach(c=>{
   const card=communityNode("article",undefined,"bud-community-card");
-  card.append(communityNode("h3",c.name),communityNode("p",c.city+" · Local browser preview","small"),communityNode("p",c.description));
+  card.append(communityNode("h3",c.name),communityNode("p",c.city+(c.demo?" · Fictional demo group":" · Local browser preview"),"small"),communityNode("p",c.description));
   const rules=communityNode("details");rules.append(communityNode("summary","Community rules"),communityNode("p",c.rules));card.append(rules);
-  const actions=communityNode("div",undefined,"bud-community-actions");
   const join=communityNode("button",c.joined?"Leave community":"Join community",c.joined?"off":"");
-  join.type="button";join.addEventListener("click",()=>{c.joined=!c.joined;saveCommunityState();renderCommunity();});
-  actions.append(join);card.append(actions);list.append(card);
+  join.type="button";join.onclick=()=>{c.joined=!c.joined;saveCommunityState();renderCommunity();};
+  card.append(join);
+  if(c.joined){const open=communityNode("button","Open community","off");open.type="button";open.onclick=()=>{communityFilter=c.id;communityFeedMode="following";renderCommunity();};card.append(open);}
+  list.append(card);
  });
- const joined=communityState.communities.filter(c=>c.joined);
- const postForm=document.getElementById("communityPostForm");
- postForm.classList.toggle("hidden",joined.length===0);
- const target=document.getElementById("communityPostTarget");const previous=target.value;target.replaceChildren();
- joined.forEach(c=>{const opt=communityNode("option",c.name);opt.value=c.id;target.append(opt);});
+ const postForm=document.getElementById("communityPostForm"),target=document.getElementById("communityPostTarget"),previous=target.value;
+ postForm.classList.toggle("hidden",!composerOpen||!joined.length||discover);
+ target.replaceChildren();joined.forEach(c=>target.add(new Option(c.name,c.id)));
  if(joined.some(c=>c.id===previous))target.value=previous;
- const visibleIds=new Set(visible.map(c=>c.id));
- const posts=communityState.posts.filter(p=>visibleIds.has(p.communityId));
- if(!posts.length)feed.appendChild(communityNode("p","No posts yet. Join a community to start a conversation on this device.","small"));
- posts.slice().reverse().forEach(p=>{
+ const posts=[...communityState.posts.slice().reverse(),...demoPosts].filter(p=>{
   const c=communityState.communities.find(c=>c.id===p.communityId);
-  const card=communityNode("article",undefined,"bud-community-card");
-  card.append(communityNode("strong",c?c.name:"Community"),communityNode("p",p.text),communityNode("p","Saved locally · Not shared with others","small"));
+  return c&&(!communityFilter||c.id===communityFilter)&&(communityFeedMode!=="following"||c.joined);
+ });
+ if(!posts.length){if(communityFilter)empty(feed,"No matching posts in this community.");else feed.append(communityNode("p","No posts yet. Discover and join communities to see their conversations.","small"));}
+ posts.forEach(p=>{
+  const c=communityState.communities.find(c=>c.id===p.communityId),card=communityNode("article",undefined,"bud-community-card");
+  card.append(communityNode("strong",p.author||"You"),communityNode("p",c.name+(p.author?" · Fictional member":" · Saved locally · Not shared with others"),"small"),communityNode("p",p.text));
+  if(p.author){
+   const like=communityNode("button",demoReactions.has(p)?"Liked":"Like","off");like.type="button";like.setAttribute("aria-pressed",String(demoReactions.has(p)));like.onclick=()=>{if(demoReactions.has(p))demoReactions.delete(p);else demoReactions.add(p);renderCommunity();};
+   const thread=communityNode("details");thread.append(communityNode("summary","1 fictional reply"),communityNode("p",p.reply));
+   const report=communityNode("button","Report (local demo)","off"),status=communityNode("p","","small");report.type="button";status.setAttribute("role","status");report.onclick=()=>{status.textContent="Demo report only. Nothing was sent.";};card.append(like,thread,report,status);
+  }
   feed.append(card);
  });
- document.querySelectorAll("[data-community-feed]").forEach(b=>{
-  const selected=b.dataset.communityFeed===communityFeedMode;
-  b.classList.toggle("off",!selected);b.setAttribute("aria-pressed",String(selected));
- });
+ document.querySelectorAll("[data-community-feed]").forEach(b=>{const selected=b.dataset.communityFeed===communityFeedMode;b.classList.toggle("off",!selected);b.setAttribute("aria-pressed",String(selected));});
 }
-document.querySelectorAll("[data-community-feed]").forEach(b=>b.addEventListener("click",()=>{communityFeedMode=b.dataset.communityFeed;renderCommunity();}));
+document.querySelectorAll("[data-community-feed]").forEach(b=>b.addEventListener("click",()=>{communityFeedMode=b.dataset.communityFeed;communityFilter="";renderCommunity();}));
+document.getElementById("communityPicker").addEventListener("change",e=>{communityFilter=e.target.value;if(communityFeedMode==="discover")communityFeedMode="for-you";renderCommunity();});
+document.getElementById("communityStart").addEventListener("click",()=>{composerOpen=true;communityFeedMode=communityState.communities.some(c=>c.joined)?"for-you":"discover";renderCommunity();if(communityFeedMode==="for-you")document.getElementById("communityPostText").focus();});
 document.getElementById("communitySearch").addEventListener("input",renderCommunity);
 document.getElementById("communityCreateToggle").addEventListener("click",()=>document.getElementById("communityCreateForm").classList.remove("hidden"));
 document.getElementById("communityCreateCancel").addEventListener("click",()=>document.getElementById("communityCreateForm").classList.add("hidden"));
@@ -789,7 +803,7 @@ document.getElementById("communityCreateForm").addEventListener("submit",e=>{
  const id="local-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);
  communityState.communities.push({id,name,city,description,rules,joined:true});
  status.textContent=saveCommunityState()?"Community created on this device.":"Community created for this session; browser storage is unavailable.";
- e.target.reset();e.target.classList.add("hidden");communityFeedMode="mine";renderCommunity();
+ e.target.reset();e.target.classList.add("hidden");communityFeedMode="for-you";communityFilter=id;composerOpen=true;renderCommunity();
 });
 document.getElementById("communityPostForm").addEventListener("submit",e=>{
  e.preventDefault();const communityId=document.getElementById("communityPostTarget").value;
@@ -823,7 +837,7 @@ try{
 }catch(error){/* Default to Home with storage disabled. */}
 const retailerDemoRequested=window.location.hash==="#retailer-community-demo";
 showBudPage(retailerDemoRequested?"community":initialPage);
-if(retailerDemoRequested)requestAnimationFrame(()=>document.getElementById("retailer-community-demo").scrollIntoView());
+if(retailerDemoRequested){document.getElementById("communityReviews").open=true;requestAnimationFrame(()=>document.getElementById("retailer-community-demo").scrollIntoView());}
 loadVerifiedDispensaries();
 
 </script>
