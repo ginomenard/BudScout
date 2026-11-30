@@ -56,6 +56,8 @@ button[hidden]{display:none}
 .compare input{width:18px;height:18px;flex:0 0 18px;margin:0;accent-color:#a6ed75}
 #comparePanel{position:sticky;bottom:8px;z-index:5;box-shadow:0 5px 30px #0009}
 #compareResults{overflow-x:auto}
+#compareResults .compare-product{position:sticky;left:0;min-width:8rem;background:#1b2d21}
+#compareResults .compare-product button{display:block;margin:6px 0 0;padding:8px 10px;font-size:13px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid #39513e}th{color:#a6ed75}
 #map{isolation:isolate}
 .map-note{padding:10px;font-size:13px;color:#a9b9aa}
@@ -623,7 +625,7 @@ const panel=document.getElementById("comparePanel");
 const chosen=[...selected].map(i=>products[i]);
 panel.classList.toggle("hidden",!chosen.length||document.getElementById("budProducts").hidden);
 document.getElementById("compareCount").textContent="("+chosen.length+"/3)";
-document.getElementById("compareResults").innerHTML="<table><caption>Fictional demo comparison — illustrative prices only</caption><thead><tr><th>Sample product</th><th>Fictional store</th><th>Size</th><th>Demo total</th><th>Demo price/g</th><th>Action</th></tr></thead><tbody>"+chosen.map(p=>"<tr><td>"+p.strain+"</td><td>"+p.store+"</td><td>"+p.grams+"g"+(visibleProductIds.has(products.indexOf(p))?"":"<br><span class=\"small\">Outside current filters</span>")+"</td><td>"+money(p.price)+"</td><td>"+money(p.price/p.grams)+"</td><td><button type=\"button\" class=\"off\" data-remove-compare=\""+products.indexOf(p)+"\" aria-label=\"Remove "+p.strain+" from comparison\">Remove</button></td></tr>").join("")+"</tbody></table>";
+document.getElementById("compareResults").innerHTML="<table><caption>Fictional demo comparison — illustrative prices only</caption><thead><tr><th class=\"compare-product\">Sample product</th><th>Fictional store</th><th>Size</th><th>Demo total</th><th>Demo price/g</th></tr></thead><tbody>"+chosen.map(p=>"<tr><td class=\"compare-product\">"+p.strain+"<button type=\"button\" class=\"off\" data-remove-compare=\""+products.indexOf(p)+"\" aria-label=\"Remove "+p.strain+" from comparison\">Remove</button></td><td>"+p.store+"</td><td>"+p.grams+"g"+(visibleProductIds.has(products.indexOf(p))?"":"<br><span class=\"small\">Outside current filters</span>")+"</td><td>"+money(p.price)+"</td><td>"+money(p.price/p.grams)+"</td></tr>").join("")+"</tbody></table>";
 document.querySelectorAll("#compareResults [data-remove-compare]").forEach(button=>button.addEventListener("click",()=>toggleCompare(Number(button.dataset.removeCompare))));
 }
 
