@@ -487,8 +487,8 @@ function renderReviewedStoreList(){
   button.setAttribute("aria-label","Show "+store.name+" on map");
   button.addEventListener("click",()=>{
    if(!ohioMap)return;
-   ohioMap.setView([store.latitude,store.longitude],14);
-   // zoomend rebuilds individual markers after leaving cluster mode.
+   // Rebuild markers via zoomend before looking up the selected store.
+   ohioMap.setView([store.latitude,store.longitude],14,{animate:false});
    storeMarkersByLicense.get(store.license_id)?.openPopup();
    document.getElementById("map").scrollIntoView({block:"nearest"});
   });
