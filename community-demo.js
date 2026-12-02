@@ -37,7 +37,9 @@
     }
     if (products.includes(params.get('product'))) filter.value = params.get('product');
     if (Object.hasOwn(periods, params.get('period'))) period.value = params.get('period');
+    const back = document.querySelector('#retailer-community-demo a[href="./partner-demo.html#community"]');
     const render = () => {
+      if (back) back.href = './partner-demo.html?' + new URLSearchParams({ period:period.value }) + '#community';
       const matches = inPeriod(period.value).filter(review => !filter.value || review.product === filter.value);
       document.getElementById('sample-feed-count').textContent = matches.length + ' fictional reviews';
       community.replaceChildren();
@@ -97,6 +99,10 @@
   }
   if (dashboard) {
     const period = document.getElementById('period');
+    if (Object.hasOwn(periods, params.get('period'))) {
+      period.value = params.get('period');
+      period.dispatchEvent(new Event('change'));
+    }
     const render = () => {
       dashboard.replaceChildren();
       const sample = inPeriod(period.value);
