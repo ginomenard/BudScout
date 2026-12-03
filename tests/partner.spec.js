@@ -49,3 +49,16 @@ test('retailer dashboard keeps disclosures visible across tabs and updates sampl
   }
   await expect(page.locator('#profile')).toContainText('This preview cannot edit or verify a business.');
 });
+
+test('proposed 30-day pilot questions remain readable and do not activate participation', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto('/partner.html');
+  const checklist = page.locator('section[aria-labelledby="pilot-checklist"]');
+  await expect(checklist.getByRole('heading', { name: 'Questions for a possible 30-day pilot' })).toBeVisible();
+  await expect(checklist.locator('ol > li')).toHaveCount(4);
+  await expect(checklist).toContainText('not an active pilot');
+  await expect(checklist).toContainText('No credentials, customer records or POS access are requested');
+  await expect(checklist.locator('form, input, button')).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
+  await expect(page.getByRole('link', { name: 'Email BudScout Partnerships' })).toHaveAttribute('href', /^mailto:budscout\.partners@gmail\.com/);
+});
