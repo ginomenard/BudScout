@@ -77,3 +77,39 @@ test('timeline discovery, following, report and filter reset work on mobile', as
  await page.locator('#communityPicker').selectOption('');
  await expect(page.locator('#communityFeed')).toContainText('A local conversation');
 });
+
+test('composer starts in the selected community and shows the saved post', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('[data-bud-page="community"]').click();
+  await page.locator('[data-community-feed="discover"]').click();
+  for (const name of ['Lakefront Neighbors', 'Toledo Scouts']) {
+    await page.locator('#communityList article').filter({ hasText: name })
+      .getByRole('button', { name: 'Join community' }).click();
+  }
+  await page.locator('#communityList article').filter({ hasText: 'Toledo Scouts' })
+    .getByRole('button', { name: 'Open community' }).click();
+  await page.locator('#communityStart').click();
+  await expect(page.locator('[data-community-feed="following"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#communityPostTarget')).toHaveValue('demo-toledo');
+
+  await page.locator('#communityPostTarget').selectOption('demo-lakefront');
+  await page.locator('#communityPostText').fill('A Lakefront question');
+  await page.locator('#communityPostForm button[type="submit"]').click();
+  await expect(page.locator('#communityPicker')).toHaveValue('demo-lakefront');
+  await expect(page.locator('#communityFeed')).toContainText('A Lakefront question');
+});
+
+test('liking a demo post keeps its reply thread open and preserves focus', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('[data-bud-page="community"]').click();
+  const post = page.locator('#communityFeed article').first();
+  await post.locator('summary').click();
+  await post.getByRole('button', { name: 'Like', exact: true }).click();
+  const liked = post.getByRole('button', { name: 'Liked', exact: true });
+  await expect(liked).toHaveAttribute('aria-pressed', 'true');
+  await expect(liked).toBeFocused();
+  await expect(post.locator('details')).toHaveAttribute('open', '');
+  await liked.click();
+  await expect(post.getByRole('button', { name: 'Like', exact: true })).toHaveAttribute('aria-pressed', 'false');
+  await expect(post.locator('details')).toHaveAttribute('open', '');
+});

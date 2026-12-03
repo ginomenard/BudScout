@@ -778,7 +778,12 @@ function renderCommunity(){
   const c=communityState.communities.find(c=>c.id===p.communityId),card=communityNode("article",undefined,"bud-community-card");
   card.append(communityNode("strong",p.author||"You"),communityNode("p",c.name+(p.author?" · Fictional member":" · Saved locally · Not shared with others"),"small"),communityNode("p",p.text));
   if(p.author){
-   const like=communityNode("button",demoReactions.has(p)?"Liked":"Like","off");like.type="button";like.setAttribute("aria-pressed",String(demoReactions.has(p)));like.onclick=()=>{if(demoReactions.has(p))demoReactions.delete(p);else demoReactions.add(p);renderCommunity();};
+   const like=communityNode("button",demoReactions.has(p)?"Liked":"Like","off");like.type="button";like.setAttribute("aria-pressed",String(demoReactions.has(p)));like.onclick=()=>{
+    const liked=!demoReactions.has(p);
+    if(liked)demoReactions.add(p);else demoReactions.delete(p);
+    like.textContent=liked?"Liked":"Like";
+    like.setAttribute("aria-pressed",String(liked));
+   };
    const thread=communityNode("details");thread.append(communityNode("summary","1 fictional reply"),communityNode("p",p.reply));
    const report=communityNode("button","Report (local demo)","off"),status=communityNode("p","","small");report.type="button";status.setAttribute("role","status");report.onclick=()=>{status.textContent="Demo report only. Nothing was sent.";};card.append(like,thread,report,status);
   }
@@ -788,7 +793,16 @@ function renderCommunity(){
 }
 document.querySelectorAll("[data-community-feed]").forEach(b=>b.addEventListener("click",()=>{communityFeedMode=b.dataset.communityFeed;communityFilter="";renderCommunity();}));
 document.getElementById("communityPicker").addEventListener("change",e=>{communityFilter=e.target.value;if(communityFeedMode==="discover")communityFeedMode="for-you";renderCommunity();});
-document.getElementById("communityStart").addEventListener("click",()=>{composerOpen=true;communityFeedMode=communityState.communities.some(c=>c.joined)?"for-you":"discover";renderCommunity();if(communityFeedMode==="for-you")document.getElementById("communityPostText").focus();});
+document.getElementById("communityStart").addEventListener("click",()=>{
+ composerOpen=true;
+ if(!communityState.communities.some(c=>c.joined))communityFeedMode="discover";
+ else if(communityFeedMode==="discover")communityFeedMode="for-you";
+ renderCommunity();
+ if(!document.getElementById("communityPostForm").classList.contains("hidden")){
+  if(communityFilter)document.getElementById("communityPostTarget").value=communityFilter;
+  document.getElementById("communityPostText").focus();
+ }
+});
 document.getElementById("communitySearch").addEventListener("input",renderCommunity);
 document.getElementById("communityCreateToggle").addEventListener("click",()=>document.getElementById("communityCreateForm").classList.remove("hidden"));
 document.getElementById("communityCreateCancel").addEventListener("click",()=>document.getElementById("communityCreateForm").classList.add("hidden"));
@@ -810,6 +824,7 @@ document.getElementById("communityPostForm").addEventListener("submit",e=>{
  const content=document.getElementById("communityPostText").value.trim();
  if(!content||!communityState.communities.some(c=>c.id===communityId&&c.joined))return;
  communityState.posts.push({communityId,text:content});
+ if(communityFilter)communityFilter=communityId;
  document.getElementById("communityPostStatus").textContent=saveCommunityState()?"Post saved on this device only.":"Post saved for this session only.";
  document.getElementById("communityPostText").value="";renderCommunity();
 });
