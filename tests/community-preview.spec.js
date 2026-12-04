@@ -113,3 +113,33 @@ test('liking a demo post keeps its reply thread open and preserves focus', async
   await expect(post.getByRole('button', { name: 'Like', exact: true })).toHaveAttribute('aria-pressed', 'false');
   await expect(post.locator('details')).toHaveAttribute('open', '');
 });
+
+test('only local posts can be deleted, with confirmation and persistence', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('[data-bud-page="community"]').click();
+  const feed = page.locator('#communityFeed');
+  const samples = feed.locator('article').filter({ hasText: 'Fictional member' });
+  await expect(samples).toHaveCount(3);
+  await expect(samples.getByRole('button', { name: 'Delete my post' })).toHaveCount(0);
+  await page.locator('[data-community-feed="discover"]').click();
+  await page.locator('#communityList article').filter({ hasText: 'Lakefront Neighbors' })
+    .getByRole('button', { name: 'Join community' }).click();
+  await page.locator('#communityStart').click();
+  for (const message of ['Keep this local post', 'Delete this local post']) {
+    await page.locator('#communityPostText').fill(message);
+    await page.locator('#communityPostForm button[type="submit"]').click();
+  }
+  const target = feed.locator('article').filter({ hasText: 'Delete this local post' });
+  page.once('dialog', dialog => dialog.dismiss());
+  await target.getByRole('button', { name: 'Delete my post' }).click();
+  await expect(target).toBeVisible();
+  page.once('dialog', dialog => dialog.accept());
+  await target.getByRole('button', { name: 'Delete my post' }).click();
+  await expect(target).toHaveCount(0);
+  await page.reload();
+  await page.locator('[data-bud-page="community"]').click();
+  await expect(target).toHaveCount(0);
+  await expect(feed).toContainText('Keep this local post');
+  await expect(samples).toHaveCount(3);
+  await expect(samples.getByRole('button', { name: 'Delete my post' })).toHaveCount(0);
+});
