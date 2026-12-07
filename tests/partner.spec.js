@@ -53,6 +53,9 @@ test('retailer dashboard keeps disclosures visible across tabs and updates sampl
 test('proposed 30-day pilot questions remain readable and do not activate participation', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.goto('/partner.html');
+  await page.getByRole('link', { name: /fictional business dashboard concept/ }).click();
+  await page.getByRole('link', { name: 'Read the pilot discussion questions' }).click();
+  await expect(page).toHaveURL(/partner\.html#pilot-checklist$/);
   const checklist = page.locator('section[aria-labelledby="pilot-checklist"]');
   await expect(checklist.getByRole('heading', { name: 'Questions for a possible 30-day pilot' })).toBeVisible();
   await expect(checklist.locator('ol > li')).toHaveCount(4);
