@@ -47,9 +47,7 @@
         const card = make('article', '');
         card.className = 'bud-community-card sample-post';
         card.id = review.id;
-        const badge = make('span', review.member.split(' ').map(part => part[0]).join(''));
-        badge.className = 'sample-avatar';
-        badge.setAttribute('aria-hidden', 'true');
+        const badge = communityUI.avatar(review.member);
         const header = make('div', '');
         header.className = 'sample-post-header';
         const identity = make('div', '');
@@ -60,11 +58,12 @@
         const like = make('button', '');
         like.type = 'button';
         like.className = 'off';
-        like.setAttribute('aria-label', 'Like review by ' + review.member);
+        const baseLikes = Math.max(1, 13 - review.days);
+        const setLikeCount = communityUI.reaction(like, 'heart', count => 'Like review by ' + review.member + ' · ' + count, baseLikes);
         const syncLike = () => {
           const active = liked.has(review.id);
           like.setAttribute('aria-pressed', String(active));
-          like.textContent = '♡ Like · ' + (Math.max(1, 13 - review.days) + Number(active));
+          setLikeCount(baseLikes + Number(active));
         };
         like.addEventListener('click', () => {
           if (liked.has(review.id)) liked.delete(review.id);
@@ -72,7 +71,8 @@
           syncLike();
         });
         syncLike();
-        const reply = make('button', '1 reply');
+        const reply = make('button', '');
+        communityUI.reaction(reply, 'comment', count => 'Comments · ' + count, 1);
         reply.type = 'button';
         reply.className = 'off';
         const thread = make('div', '');
@@ -86,7 +86,7 @@
           thread.hidden = !thread.hidden;
           reply.setAttribute('aria-expanded', String(!thread.hidden));
         });
-        actions.append(like, reply);
+        actions.append(reply, like);
         const topic = make('p', 'Feedback topic · ' + review.theme);
         topic.className = 'small';
         card.append(header, make('h4', review.product + ' · ' + review.rating + '/5'), make('p', review.text), topic, actions, thread);

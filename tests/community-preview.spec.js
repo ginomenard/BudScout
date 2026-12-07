@@ -103,15 +103,25 @@ test('liking a demo post keeps its reply thread open and preserves focus', async
   await page.goto('/');
   await page.locator('[data-bud-page="community"]').click();
   const post = page.locator('#communityFeed article').first();
-  await post.locator('summary').click();
-  await post.getByRole('button', { name: 'Like', exact: true }).click();
-  const liked = post.getByRole('button', { name: 'Liked', exact: true });
-  await expect(liked).toHaveAttribute('aria-pressed', 'true');
-  await expect(liked).toBeFocused();
-  await expect(post.locator('details')).toHaveAttribute('open', '');
-  await liked.click();
-  await expect(post.getByRole('button', { name: 'Like', exact: true })).toHaveAttribute('aria-pressed', 'false');
-  await expect(post.locator('details')).toHaveAttribute('open', '');
+  await expect(post.locator('.community-avatar')).toBeVisible();
+  const comments = post.getByRole('button', { name: 'Comments · 1', exact: true });
+  const like = post.getByRole('button', { name: /^Like · / });
+  await expect(comments).toHaveText('1');
+  await comments.click();
+  await expect(comments).toHaveAttribute('aria-expanded', 'true');
+  await expect(post.getByText('Jordan T.: Clear accessibility information helps.')).toBeVisible();
+  await expect(like).toHaveText('12');
+  await like.click();
+  await expect(like).toHaveText('13');
+  await expect(like).toHaveAttribute('aria-pressed', 'true');
+  await expect(like).toBeFocused();
+  await expect(comments).toHaveAttribute('aria-expanded', 'true');
+  await like.click();
+  await expect(like).toHaveText('12');
+  await expect(like).toHaveAttribute('aria-pressed', 'false');
+  await comments.click();
+  await expect(comments).toHaveAttribute('aria-expanded', 'false');
+  await expect(post.getByText('Jordan T.: Clear accessibility information helps.')).toBeHidden();
 });
 
 test('only local posts can be deleted, with confirmation and persistence', async ({ page }) => {
