@@ -786,6 +786,21 @@ function renderCommunity(){
    };
    const thread=communityNode("details");thread.append(communityNode("summary","1 fictional reply"),communityNode("p",p.reply));
    const report=communityNode("button","Report (local demo)","off"),status=communityNode("p","","small");report.type="button";status.setAttribute("role","status");report.onclick=()=>{status.textContent="Demo report only. Nothing was sent.";};card.append(like,thread,report,status);
+  } else if(communityState.posts.includes(p)){
+   const remove=communityNode("button","Delete my post","off");remove.type="button";
+   remove.onclick=()=>{
+    const index=communityState.posts.indexOf(p);
+    if(index===-1||!window.confirm("Delete this post from this browser?"))return;
+    communityState.posts.splice(index,1);
+    if(!saveCommunityState()){
+     communityState.posts.splice(index,0,p);
+     window.alert("Could not save the deletion. Your post was kept.");
+     return;
+    }
+    renderCommunity();
+    document.getElementById("communityStart").focus();
+   };
+   card.append(remove);
   }
   feed.append(card);
  });
