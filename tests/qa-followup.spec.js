@@ -27,3 +27,23 @@ test('retailer account link states that registration is inactive before leaving 
   await expect(page.locator('#configNotice')).toContainText('not active yet');
   await expect(page.locator('#authForm')).toBeHidden();
 });
+
+test('account session loss clears private fields', async ({ page }) => {
+  await page.route('**/auth-config.js', route => route.fulfill({contentType:'application/javascript',body:"export const SUPABASE_URL='https://example.invalid'; export const SUPABASE_ANON_KEY='fictional-test-key';"}));
+  await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm', route => route.fulfill({contentType:'application/javascript',headers:{'access-control-allow-origin':'*'},body:`
+    export function createClient(){
+      let user={email:'demo@example.invalid'};
+      return {auth:{getUser:async()=>({data:{user}}),onAuthStateChange:cb=>{window.endDemoSession=()=>{user=null;cb();};}}};
+    }
+  `}));
+  await page.goto('/account.html');
+  await expect(page.locator('#signedInEmail')).toHaveText('Signed in: demo@example.invalid');
+  await page.locator('#businessName').fill('Fictional retailer');
+  await page.locator('#businessLicense').fill('DEMO-ONLY');
+  await page.evaluate(()=>window.endDemoSession());
+  await expect(page.locator('#signedIn')).toBeHidden();
+  await expect(page.locator('#signedInEmail')).toHaveText('');
+  await expect(page.locator('#businessName')).toHaveValue('');
+  await expect(page.locator('#businessLicense')).toHaveValue('');
+  await expect(page.locator('#guest')).toBeVisible();
+});
