@@ -23,12 +23,13 @@ else{
  if(client){
  $('guest').hidden=false;
  $('configNotice').textContent='Accounts use secure email authentication. Guest browsing remains available.';
- const render=async()=>{const {data:{user}}=await client.auth.getUser();$('guest').hidden=!!user;$('signedIn').hidden=!user;$('signedInEmail').textContent=user?'Signed in: '+user.email:'';};
+ let renderVersion=0;
+ const render=async()=>{const version=++renderVersion;try{const {data,error}=await client.auth.getUser();if(version!==renderVersion)return;const user=error?null:data?.user;$('guest').hidden=!!user;$('signedIn').hidden=!user;$('signedInEmail').textContent=user?'Signed in: '+user.email:'';if(!user){$('password').value='';$('businessForm').reset();}}catch{if(version!==renderVersion)return;$('guest').hidden=false;$('signedIn').hidden=true;$('signedInEmail').textContent='';$('password').value='';$('businessForm').reset();status('Could not verify your session. Please sign in again.');}};
  $('authForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});status(error?error.message:'Signed in.');if(!error)render();});
  $('signUp').addEventListener('click',async()=>{if(!$('authForm').reportValidity())return;const {error}=await client.auth.signUp({email:$('email').value.trim(),password:$('password').value});status(error?error.message:'Registration submitted. Check your email if confirmation is enabled.');render();});
  $('signOut').addEventListener('click',async()=>{const {error}=await client.auth.signOut();status(error?error.message:'Signed out.');render();});
  $('businessForm').addEventListener('submit',async e=>{e.preventDefault();const {data:{user},error:authError}=await client.auth.getUser();if(authError||!user){status('Sign in first.');return;}const {error}=await client.from('business_verification_requests').insert({business_name:$('businessName').value.trim(),license_id:$('businessLicense').value.trim()});status(error?'Could not submit request. Please try again.':'Business verification request submitted for manual review.');if(!error)e.target.reset();});
- client.auth.onAuthStateChange(()=>{render();});render();
+ client.auth.onAuthStateChange(()=>{setTimeout(render,0);});render();
  }
 }
 </script></body></html>
