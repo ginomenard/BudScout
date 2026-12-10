@@ -162,13 +162,11 @@ h1{letter-spacing:-.7px}h2{letter-spacing:-.6px}
 .bud-map-cluster{background:#a6ed75;border:3px solid #102017;border-radius:50%;box-shadow:0 1px 8px #0008;color:#102017;font:bold 14px Arial,sans-serif;text-align:center;line-height:32px}
 .bud-map-cluster span{display:block}
 
-.sample-avatar{display:inline-grid;place-items:center;background:#a6ed75;color:#102017;border-radius:50%;width:34px;height:34px;margin-right:8px;font-weight:bold}
 #sample-community-feed article h3{margin:10px 0}
 #retailer-community-demo summary{cursor:pointer;color:#a6ed75}
 #retailer-community-demo label{display:block}
 #retailer-community-demo{background:#13251a;padding:clamp(12px,3vw,24px)}
 .sample-post-header{display:flex;align-items:center;gap:10px}
-.sample-post-header .sample-avatar{flex:none;margin:0}
 .sample-post-header small{display:block;color:#c6d8c8}
 .sample-post h4{margin:12px 0 4px}
 .sample-post-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid #39513e;padding-top:10px;margin-top:12px}
@@ -177,9 +175,28 @@ h1{letter-spacing:-.7px}h2{letter-spacing:-.6px}
 .sample-thread{margin-top:10px;padding:8px 12px;border-left:2px solid #749c79;overflow-wrap:anywhere}
 .sample-feed-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 /* Community MVP: browser-local prototype, not a shared social network. */
-.bud-community-intro{background:#1b2d21;border:1px solid #39513e;border-radius:15px;padding:16px;margin:12px 0}
-.bud-community-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.bud-community-tabs button{flex:1;min-width:95px}
+.bud-community-intro{margin:8px 0 14px}
+.bud-community-intro p{margin:0}
+.community-tools{display:flex;align-items:end;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:12px 16px;background:#172b20;border:1px solid #39513e;border-radius:14px}
+.community-tools label{margin-top:0!important;color:#c6d8c8;font-size:13px}
+.community-tools select{margin:5px 0 0;padding:9px 34px 9px 12px;min-height:44px}
+.community-tools button{margin:0;min-height:44px}
+.community-composer{display:flex;align-items:center;gap:12px;margin:14px 0;padding:10px 12px;background:#1b2d21;border:1px solid #39513e;border-radius:14px}
+.community-composer button{flex:1;text-align:left;margin:0;min-height:44px;background:#102017;color:#e0ebdf;border:1px solid #537159}
+.community-avatar{width:40px;height:40px;flex:none;border-radius:50%;overflow:hidden}
+.community-post{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 2px;border-bottom:1px solid #39513e}
+.community-post p{margin:4px 0;color:#d5e2d7;overflow-wrap:anywhere}
+.community-post .small{color:#a9b9aa}
+.community-post-actions{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-top:4px}
+.community-post-report{font-size:12px;margin:0;min-height:44px;padding:6px 8px}
+button.community-reaction{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;margin:0;padding:4px 8px;background:transparent;color:#dbe9dd;font-size:14px}
+.community-reaction svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button.community-reaction[aria-pressed=true]{background:transparent;color:#b7f681}
+.community-reaction[aria-pressed=true] svg{fill:currentColor}
+.community-reaction:focus-visible,.community-composer button:focus-visible{outline:2px solid #b7f681;outline-offset:2px}
+.bud-community-tabs{display:flex;margin:14px 0;border-bottom:1px solid #39513e}
+.bud-community-tabs button{flex:1;min-height:44px;margin:0;border-radius:0;background:transparent;color:#c1d0c3;border-bottom:3px solid transparent}
+.bud-community-tabs button[aria-pressed=true]{color:#f0f7ec;border-color:#a6ed75}
 .bud-community-card{background:#1b2d21;border:1px solid #39513e;border-radius:15px;padding:16px;margin:12px 0}
 .bud-community-card h3{margin:0 0 7px;color:#a6ed75}
 .bud-community-card p{margin:6px 0}
@@ -314,8 +331,6 @@ main{padding-bottom:calc(115px + env(safe-area-inset-bottom, 0px))}
 <section id="budCommunity" class="bud-page" hidden aria-labelledby="budCommunityTitle">
 <h2 id="budCommunityTitle">Community</h2>
 <div class="bud-community-intro">
- <strong>Find your people, wherever you are.</strong>
- <p>Discover local conversations, join communities, and start one for your city.</p>
  <p class="small bud-local-warning"><strong>Preview only:</strong> communities and posts created here are saved only in this browser. Other people cannot see them. Public accounts, shared posts and moderation are not connected yet.</p>
 </div>
 <div class="bud-community-tabs" role="group" aria-label="Community feed filters">
@@ -323,7 +338,13 @@ main{padding-bottom:calc(115px + env(safe-area-inset-bottom, 0px))}
  <button type="button" data-community-feed="following" class="off" aria-pressed="false">Following</button>
  <button type="button" data-community-feed="discover" class="off" aria-pressed="false">Discover</button>
 </div>
-<div class="panel"><label for="communityPicker">Choose a community</label><select id="communityPicker"><option value="">All communities</option></select><button type="button" id="communityStart">Start a conversation</button><button type="button" id="communityCreateToggle">+ Create a community</button></div>
+<div class="community-tools">
+ <div><label for="communityPicker">Your communities</label><select id="communityPicker"><option value="">All communities</option></select></div>
+ <button type="button" class="off" id="communityCreateToggle">+ Create a community</button>
+</div>
+<div class="community-composer" id="communityComposer">
+ <button type="button" id="communityStart">Start a conversation</button>
+</div>
 <div class="panel" id="communityDiscovery">
  <label for="communitySearch">Find communities by city or name</label>
  <input id="communitySearch" type="search" maxlength="100" placeholder="Search city or community">
@@ -347,7 +368,7 @@ main{padding-bottom:calc(115px + env(safe-area-inset-bottom, 0px))}
  <label for="communityPostText">Your post</label><textarea id="communityPostText" maxlength="500" required placeholder="Ask a question or share a local tip"></textarea>
  <button type="submit">Save post on this device</button><p id="communityPostStatus" role="status" class="small"></p>
 </form>
-<div id="communityTimeline"><h3>Community feed</h3><div id="communityFeed" aria-live="polite"></div></div><details id="communityReviews"><summary>Product Reviews · fictional retailer demo</summary><section class="bud-community-card" id="retailer-community-demo" aria-labelledby="retailerCommunityTitle">
+<div id="communityTimeline"><h3 id="communityFeedTitle">Conversations</h3><div id="communityFeed" aria-live="polite"></div></div><details id="communityReviews"><summary>Product Reviews · fictional retailer demo</summary><section class="bud-community-card" id="retailer-community-demo" aria-labelledby="retailerCommunityTitle">
  <p class="small"><strong>Fictional retailer demo</strong> · Sample posts and replies</p>
  <h3 id="retailerCommunityTitle">Lakefront Community</h3>
  <p>Explore a fictional local feed and see how product reviews roll up into retailer insights.</p>
@@ -390,6 +411,7 @@ main{padding-bottom:calc(115px + env(safe-area-inset-bottom, 0px))}
 </nav></main>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="./community-ui.js"></script>
 <script>
 
 // Reviewed records use the canonical JSON fields: license_id, name, address, city, state, zip, status, source_url, verified_at, latitude, longitude.
@@ -717,11 +739,13 @@ document.getElementById("resetOhio").addEventListener("click",()=>{
 window.addEventListener("resize",refreshMapSize);
 window.addEventListener("orientationchange",()=>setTimeout(refreshMapSize,200));
 
+document.getElementById("communityComposer").prepend(communityUI.avatar("You"));
+
 const communityStorageKey="budscout-community-preview-v1";
 let communityFeedMode="for-you";
 let communityFilter="", composerOpen=false;
 const demoGroups=[{id:"demo-lakefront",name:"Lakefront Neighbors",city:"Cleveland, Ohio",description:"Local accessibility and community questions",rules:"Respect privacy and keep discussion civil.",demo:true},{id:"demo-toledo",name:"Toledo Scouts",city:"Toledo, Ohio",description:"Local tips and conversations",rules:"Respect privacy and keep discussion civil.",demo:true}];
-const demoPosts=[{communityId:"demo-lakefront",author:"Maya R.",text:"What makes a neighborhood meetup welcoming?",reply:"Jordan T.: Clear accessibility information helps."},{communityId:"demo-lakefront",author:"Jordan T.",text:"Local tip: check public transit schedules before heading downtown.",reply:"Maya R.: Thanks for the reminder."},{communityId:"demo-toledo",author:"Avery L.",text:"What local community topics would you like to discuss?",reply:"Devon K.: Accessible public spaces."}];
+const demoPosts=[{communityId:"demo-lakefront",author:"Maya R.",likes:12,text:"What makes a neighborhood meetup welcoming?",reply:"Jordan T.: Clear accessibility information helps."},{communityId:"demo-lakefront",author:"Jordan T.",likes:8,text:"Local tip: check public transit schedules before heading downtown.",reply:"Maya R.: Thanks for the reminder."},{communityId:"demo-toledo",author:"Avery L.",likes:5,text:"What local community topics would you like to discuss?",reply:"Devon K.: Accessible public spaces."}];
 const demoReactions=new Set();
 function loadCommunityState(){
  try{
@@ -750,6 +774,7 @@ function renderCommunity(){
  joined.forEach(c=>picker.add(new Option(c.name,c.id)));picker.value=communityFilter;
  document.getElementById("communityDiscovery").hidden=!discover;
  list.hidden=!discover;document.getElementById("communityTimeline").hidden=discover;
+ document.getElementById("communityFeedTitle").textContent=joined.find(c=>c.id===communityFilter)?.name||"Conversations";
  list.replaceChildren();feed.replaceChildren();
  const reset=()=>{communityFilter="";document.getElementById("communitySearch").value="";renderCommunity();};
  const empty=(node,message)=>{node.append(communityNode("p",message,"small"));const button=communityNode("button","Clear filters","off");button.type="button";button.onclick=reset;node.append(button);};
@@ -775,17 +800,42 @@ function renderCommunity(){
  });
  if(!posts.length){if(communityFilter)empty(feed,"No matching posts in this community.");else feed.append(communityNode("p","No posts yet. Discover and join communities to see their conversations.","small"));}
  posts.forEach(p=>{
-  const c=communityState.communities.find(c=>c.id===p.communityId),card=communityNode("article",undefined,"bud-community-card");
-  card.append(communityNode("strong",p.author||"You"),communityNode("p",c.name+(p.author?" · Fictional member":" · Saved locally · Not shared with others"),"small"),communityNode("p",p.text));
+  const c=communityState.communities.find(c=>c.id===p.communityId);
+  const card=communityNode("article",undefined,"community-post"),body=communityNode("div");
+  card.append(communityUI.avatar(p.author||"You"),body);
+  body.append(communityNode("strong",p.author||"You"),communityNode("p",c.name+(p.author?" · Fictional member":" · Saved locally · Not shared with others"),"small"),communityNode("p",p.text));
   if(p.author){
-   const like=communityNode("button",demoReactions.has(p)?"Liked":"Like","off");like.type="button";like.setAttribute("aria-pressed",String(demoReactions.has(p)));like.onclick=()=>{
-    const liked=!demoReactions.has(p);
-    if(liked)demoReactions.add(p);else demoReactions.delete(p);
-    like.textContent=liked?"Liked":"Like";
-    like.setAttribute("aria-pressed",String(liked));
+   const actions=communityNode("div",undefined,"community-post-actions");
+   const like=communityNode("button");
+   like.type="button";
+   const setLikeCount=communityUI.reaction(like,"heart",count=>"Like · "+count,p.likes);
+   const syncLike=()=>{
+    const active=demoReactions.has(p);
+    like.setAttribute("aria-pressed",String(active));
+    setLikeCount(p.likes+Number(active));
    };
-   const thread=communityNode("details");thread.append(communityNode("summary","1 fictional reply"),communityNode("p",p.reply));
-   const report=communityNode("button","Report (local demo)","off"),status=communityNode("p","","small");report.type="button";status.setAttribute("role","status");report.onclick=()=>{status.textContent="Demo report only. Nothing was sent.";};card.append(like,thread,report,status);
+   like.onclick=()=>{
+    if(demoReactions.has(p))demoReactions.delete(p);else demoReactions.add(p);
+    syncLike();
+   };
+   syncLike();
+   const comment=communityNode("button"),thread=communityNode("div",p.reply,"sample-thread");
+   comment.type="button";
+   thread.id="community-thread-"+demoPosts.indexOf(p);
+   thread.hidden=true;
+   communityUI.reaction(comment,"comment",count=>"Comments · "+count,1);
+   comment.setAttribute("aria-controls",thread.id);
+   comment.setAttribute("aria-expanded","false");
+   comment.onclick=()=>{
+    thread.hidden=!thread.hidden;
+    comment.setAttribute("aria-expanded",String(!thread.hidden));
+   };
+   const report=communityNode("button","Report (local demo)","off community-post-report"),status=communityNode("p","","small");
+   report.type="button";
+   status.setAttribute("role","status");
+   report.onclick=()=>{status.textContent="Demo report only. Nothing was sent.";};
+   actions.append(comment,like,report);
+   body.append(actions,thread,status);
   } else if(communityState.posts.includes(p)){
    const remove=communityNode("button","Delete my post","off");remove.type="button";
    remove.onclick=()=>{
@@ -800,7 +850,7 @@ function renderCommunity(){
     renderCommunity();
     document.getElementById("communityStart").focus();
    };
-   card.append(remove);
+   body.append(remove);
   }
   feed.append(card);
  });
