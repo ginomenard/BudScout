@@ -74,3 +74,25 @@ test('mobile Compare checkbox stays aligned and accessible when card title wraps
   await expect(checkbox).toBeChecked();
   await expect(page.locator('#comparePanel')).toBeVisible();
 });
+
+test('Deals remains an inactive preview even with demo products selected', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('[data-bud-page="products"]').click();
+  await page.locator('#list [data-compare]').first().check();
+  await expect(page.locator('#comparePanel')).toBeVisible();
+  const nav = page.locator('[data-bud-page="deals"]');
+  await nav.click();
+  await expect(nav).toHaveAttribute('aria-current', 'page');
+  const deals = page.locator('#budDeals');
+  await expect(deals).toBeVisible();
+  await expect(deals).toContainText('No verified deals are available');
+  await expect(deals).toContainText('Retailer-authorized pricing feeds are not connected');
+  await expect(deals).toContainText('fictional sample prices are not deals');
+  await expect(deals).toContainText('No purchases or reservations');
+  await expect(deals.locator('a, button, input, form')).toHaveCount(0);
+  await expect(page.locator('#comparePanel')).toBeHidden();
+  await expect(page.locator('#budProducts')).toBeHidden();
+  await page.locator('[data-bud-page="products"]').click();
+  await expect(page.locator('#list [data-compare]').first()).toBeChecked();
+  await expect(page.locator('#comparePanel')).toBeVisible();
+});
