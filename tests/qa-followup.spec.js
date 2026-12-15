@@ -6,7 +6,7 @@ test('comparison removal is reachable at the initial mobile scroll position', as
   await page.getByRole('button', { name: 'Blue Dream', exact: true }).tap();
   await page.locator('[data-compare]').first().check();
   await page.locator('[data-compare]').nth(1).check();
-  const remove = page.getByRole('button', { name: 'Remove Blue Dream from comparison' }).first();
+  const remove = page.getByRole('button', { name: 'Remove Blue Dream at Cedar Grove, 14 grams from comparison' }).first();
   await expect(remove).toBeVisible();
   const scroller = page.locator('#compareResults');
   await expect(scroller).toHaveJSProperty('scrollLeft', 0);
