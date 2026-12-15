@@ -42,3 +42,25 @@ test('analytics fit narrow screens and stay scoped to their dashboard section', 
     await expect(page.locator('#market-details')).toBeVisible({visible:tab==='Market'});
   }
 });
+
+ test('reporting period status stays accessible on every analytics tab', async ({ page }) => {
+  await page.goto('/partner-demo.html');
+  const status = page.locator('#period-status');
+  const period = page.getByLabel('Sample reporting period');
+  for (const tab of ['Overview', 'Market', 'Community']) {
+    await page.getByRole('button', { name: tab, exact: true }).click();
+    await expect(status).toBeVisible();
+    await expect(status).toHaveAttribute('role', 'status');
+    for (const [value, label] of [['7', 'Last 7 days'], ['ytd', 'Year to date'], ['30', 'Last 30 days']]) {
+      await period.selectOption(value);
+      await expect(status).toContainText(label);
+      await expect(status).toContainText('fictional sample data');
+    }
+  }
+  await page.getByRole('button', { name: 'Profile', exact: true }).click();
+  await expect(status).toBeHidden();
+  await expect(period).toBeHidden();
+  await page.getByRole('button', { name: 'Market', exact: true }).click();
+  await expect(status).toBeVisible();
+  await expect(status).toContainText('Last 30 days');
+});
