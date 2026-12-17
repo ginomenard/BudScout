@@ -64,3 +64,19 @@ test('analytics fit narrow screens and stay scoped to their dashboard section', 
   await expect(status).toBeVisible();
   await expect(status).toContainText('Last 30 days');
 });
+
+
+test('all fictional trend interval labels fit their own columns on narrow phones', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto('/partner-demo.html');
+  for (const period of ['7', '30', 'ytd']) {
+    await page.getByLabel('Sample reporting period').selectOption(period);
+    await expect(page.locator('#trend .axis')).toHaveCount(4);
+    const fits = await page.locator('#trend .axis').evaluateAll(labels => labels.every(label => {
+      const a = label.getBoundingClientRect();
+      const b = label.parentElement.getBoundingClientRect();
+      return a.left >= b.left - 1 && a.right <= b.right + 1;
+    }));
+    expect(fits, 'interval labels fit their columns for ' + period).toBe(true);
+  }
+});
