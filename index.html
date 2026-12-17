@@ -940,8 +940,15 @@ const overlay=document.getElementById('bud-welcome');
 const guest=document.getElementById('bud-welcome-guest');
 let seen=false;
 try{seen=localStorage.getItem(key)==='guest';}catch(e){seen=false;}
-if(!seen){overlay.hidden=false;document.body.style.overflow='hidden';const first=overlay.querySelector('a');first.focus();}
-function dismiss(){overlay.hidden=true;document.body.style.overflow='';}
+const main=document.querySelector('main');
+if(!seen){overlay.hidden=false;main.inert=true;document.body.style.overflow='hidden';overlay.querySelector('a').focus();}
+overlay.addEventListener('keydown',event=>{
+ if(event.key!=='Tab')return;
+ const first=overlay.querySelector('a');
+ if(event.shiftKey&&document.activeElement===first){event.preventDefault();guest.focus();}
+ else if(!event.shiftKey&&document.activeElement===guest){event.preventDefault();first.focus();}
+});
+function dismiss(){overlay.hidden=true;main.inert=false;document.body.style.overflow='';const current=main.querySelector('[aria-current="page"]');if(current)current.focus();}
 guest.addEventListener('click',()=>{try{localStorage.setItem(key,'guest');}catch(e){}dismiss();});
 // Sign-in links do not mark a visitor as onboarded until authentication succeeds.
 })();
