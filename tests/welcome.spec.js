@@ -13,3 +13,23 @@ test.describe('first-visit welcome', () => {
   await expect(dialog).toBeHidden();
  });
 });
+
+test.describe('welcome keyboard accessibility', () => {
+ test.use({ storageState: { cookies: [], origins: [] } });
+ test('traps focus and restores navigation after guest dismissal', async ({ page }) => {
+  await page.goto('/');
+  const dialog = page.getByRole('dialog', { name: 'Welcome to BudScout' });
+  const first = dialog.getByRole('link', { name: 'Create account' });
+  const guest = dialog.getByRole('button', { name: 'Continue as guest' });
+  await expect(first).toBeFocused();
+  await expect(page.locator('main')).toHaveJSProperty('inert', true);
+  await page.keyboard.press('Shift+Tab');
+  await expect(guest).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(first).toBeFocused();
+  await guest.click();
+  await expect(dialog).toBeHidden();
+  await expect(page.locator('main')).toHaveJSProperty('inert', false);
+  await expect(page.locator('main [aria-current="page"]')).toBeFocused();
+ });
+});
