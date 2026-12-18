@@ -153,3 +153,25 @@ test('only local posts can be deleted, with confirmation and persistence', async
   await expect(samples).toHaveCount(3);
   await expect(samples.getByRole('button', { name: 'Delete my post' })).toHaveCount(0);
 });
+
+test('fictional report feedback stays on its own post and sends no request', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('[data-bud-page="community"]').click();
+  const samples = page.locator('#communityFeed article').filter({ hasText: 'Fictional member' });
+  await expect(samples).toHaveCount(3);
+  const requests = [];
+  const track = request => requests.push(request.url());
+  page.on('request', track);
+  try {
+    await samples.nth(1).getByRole('button', { name: 'Report (local demo)' }).click();
+    await expect(samples.nth(1).getByRole('status')).toHaveText('Demo report only. Nothing was sent.');
+    await expect(samples.nth(0).getByRole('status')).toBeEmpty();
+    await expect(samples.nth(2).getByRole('status')).toBeEmpty();
+    expect(requests).toEqual([]);
+  } finally {
+    page.off('request', track);
+  }
+  await page.reload();
+  await page.locator('[data-bud-page="community"]').click();
+  await expect(samples.nth(1).getByRole('status')).toBeEmpty();
+});
