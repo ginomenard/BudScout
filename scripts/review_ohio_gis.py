@@ -47,8 +47,10 @@ def parse_features(payload):
             "latitude": round(lat, 6),
             "longitude": round(lon, 6),
         }
-        if not records[key]["name"] or not records[key]["city"]:
-            raise ValueError(f"Missing source name/city for {key}")
+        if not all(records[key][field] for field in ("name", "address", "city")):
+            raise ValueError(f"Missing source name/address/city for {key}")
+        if not re.fullmatch(r"[0-9]{5}", records[key]["zip"]) or records[key]["zip"] == "00000":
+            raise ValueError(f"Invalid source ZIP for {key}")
     return records
 
 
