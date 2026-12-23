@@ -9,7 +9,7 @@ test('dashboard action counts reconcile and rates follow the selected period', a
     await expect(page.locator('#click-rate')).toHaveText(clickRate);
     await expect(page.locator('#direction-rate')).toHaveText(directionRate);
     const totals=await page.locator('#action-data tr').evaluateAll(rows=>rows.reduce((sum,row)=>{
-      const cells=row.querySelectorAll('td');
+      const cells=row.querySelectorAll('th, td');
       return [sum[0]+Number(cells[1].textContent.replaceAll(',','')),sum[1]+Number(cells[2].textContent.replaceAll(',',''))];
     },[0,0]));
     expect(totals).toEqual([clicks,directions]);
@@ -78,5 +78,19 @@ test('all fictional trend interval labels fit their own columns on narrow phones
       return a.left >= b.left - 1 && a.right <= b.right + 1;
     }));
     expect(fits, 'interval labels fit their columns for ' + period).toBe(true);
+  }
+});
+
+ test('engagement table exposes row and column headers across reporting periods', async ({ page }) => {
+  await page.goto('/partner-demo.html');
+  await page.getByText('View action counts as a table', { exact: true }).click();
+  const table = page.getByRole('table', { name: 'Fictional engagement actions by sample interval' });
+  for (const period of ['7', '30', 'ytd']) {
+    await page.getByLabel('Sample reporting period').selectOption(period);
+    await expect(table.getByRole('columnheader')).toHaveCount(3);
+    await expect(table.locator('thead th[scope="col"]')).toHaveCount(3);
+    await expect(table.getByRole('rowheader')).toHaveCount(4);
+    await expect(table.locator('tbody th[scope="row"]')).toHaveCount(4);
+    await expect(table.getByRole('cell')).toHaveCount(8);
   }
 });
