@@ -45,7 +45,7 @@ function renderAnalysis(){
   [['Website',a.clicks[i],'click-color'],['Directions',a.directions[i],'direction-color']].forEach(([name,count,color])=>{
    const row=el('div','action-line'),track=el('div','action-track'),fill=el('div','action-fill '+color);fill.style.width=(count/max*100)+'%';track.setAttribute('aria-hidden','true');track.append(fill);row.append(el('span','',name),track,el('strong','',fmt(count)));group.append(row);
   });chart.append(group);
-  const tr=document.createElement('tr'),interval=el('th','',label);interval.scope='row';tr.append(interval);[a.clicks[i],a.directions[i]].forEach(value=>tr.append(el('td','',fmt(value)));rows.append(tr);
+  const tr=document.createElement('tr'),interval=el('th','',label);interval.scope='row';tr.append(interval);[a.clicks[i],a.directions[i]].forEach(value=>tr.append(el('td','',fmt(value))));rows.append(tr);
  });
  const sources=document.getElementById('discovery-sources');sources.replaceChildren();
  ['Search results','Map discovery','Community links','Direct profile links'].forEach((name,i)=>{
