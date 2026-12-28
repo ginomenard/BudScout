@@ -10,6 +10,8 @@ test('partner information is discoverable and does not imply existing partnershi
   await expect(page.locator('main')).toContainText('No GitHub account is needed');
   const contact = page.getByRole('link', { name: 'Email BudScout Partnerships' });
   await expect(contact).toHaveAttribute('href', 'mailto:budscout.partners@gmail.com?subject=BudScout%20Retailer%20Partnership%20Inquiry');
+  await expect(page.locator('main')).toContainText('Please avoid sending confidential menu data, credentials, customer records or personal information in an initial inquiry.');
+  await expect(page.locator('main form')).toHaveCount(0);
   await expect(page.getByRole('link', { name: /fictional business dashboard concept/ })).toHaveAttribute('href', './partner-demo.html');
 });
 
