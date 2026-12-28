@@ -80,3 +80,27 @@ test('all fictional trend interval labels fit their own columns on narrow phones
     expect(fits, 'interval labels fit their columns for ' + period).toBe(true);
   }
 });
+
+test('sharing the retailer demo excludes custom store names and URL details', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+      writeText: async value => { window.demoCopiedLink = value; }
+    } });
+  });
+  await page.goto('/partner-demo.html?store=Fictional%20Example&note=sample-private#community');
+  await expect(page.locator('#welcome')).toContainText('Fictional Example');
+  await page.getByRole('button', { name: 'Copy generic preview link' }).click();
+  await expect(page.locator('#copy-status')).toHaveText('Generic preview link copied.');
+  expect(await page.evaluate(() => window.demoCopiedLink)).toBe(new URL('/partner-demo.html', page.url()).href);
+});
+
+test('clipboard failure offers the generic link rather than the current address', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+      writeText: async () => { throw new Error('Clipboard unavailable'); }
+    } });
+  });
+  await page.goto('/partner-demo.html?store=Fictional%20Example#community');
+  await page.getByRole('button', { name: 'Copy generic preview link' }).click();
+  await expect(page.locator('#copy-status')).toHaveText('Generic preview link: ' + new URL('/partner-demo.html', page.url()).href);
+});
